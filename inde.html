@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Байкальская жемчужина — гостевой дом на Байкале</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ПАЛИТРА И ПЕРЕМЕННЫЕ */
+:root{
+  --white: #FFFFFF;
+  --deep:#0F2A45;       
+  --water:#1E88E5;      
+  --water-hover:#1565C0;
+  --glass:rgba(255, 255, 255, 0.85); 
+  --glass-dark:rgba(15, 42, 69, 0.75); 
+  --glass-border:rgba(255, 255, 255, 0.4);
+  --input-bg: #F8FAFC;
+  --text-muted: #64748B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--white); 
+  line-height:1.6;
+  background-color: var(--deep);
+  background-image: 
+    linear-gradient(135deg, rgba(15, 42, 69, 0.7) 0%, rgba(15, 42, 69, 0.4) 100%),
+    url('https://www.baikalika.ru/upload/iblock/c1f/b2cyg1p21p5gf6i1er49af1ldka7wkes.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif; color:var(--white); font-weight:700; line-height:1.2}
+a{color:inherit; text-decoration:none}
+img{display:block; max-width:100%}
+
+/* Шапка (Тёмное стекло) */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:var(--glass-dark); 
+  backdrop-filter:blur(16px); 
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.site-header__inner{
+  max-width:1200px; margin:0 auto; padding:16px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.brand{display:flex; align-items:center; gap:12px; font-family:'Playfair Display',serif; font-weight:700; font-size:20px; color:var(--white)}
+.brand svg{width:40px; height:40px; flex:0 0 auto}
+.brand svg path { stroke: var(--white) !important; } 
+.nav{display:flex; gap:24px; font-size:15px; font-weight:600}
+.nav a{color:var(--white); transition:color .2s}
+.nav a:hover{color:#90CAF9}
+.header-phone{font-weight:700; color:var(--white); white-space:nowrap}
+
+/* Кнопки */
+.btn{
+  display:inline-block; background:var(--water); color:#fff;
+  font-weight:700; padding:14px 28px; border-radius:10px;
+  transition:background .2s, transform .15s, box-shadow .2s; cursor:pointer; border:none;
+  font-family:inherit; font-size:15px; text-align:center; width:100%;
+  box-shadow:0 6px 20px rgba(30,136,229,.4);
+}
+.btn:hover{background:var(--water-hover); transform:translateY(-2px); box-shadow:0 10px 25px rgba(30,136,229,.5)}
+.btn-ghost{
+  display:inline-block; padding:13px 26px; border-radius:10px;
+  border:2px solid var(--white); color:var(--white); font-weight:700; font-size:15px;
+  transition:all .2s; background:rgba(255,255,255,0.1); backdrop-filter:blur(4px);
+}
+.btn-ghost:hover{background:var(--white); color:var(--deep)}
+
+/* Hero */
+.hero{
+  max-width:1200px; margin:0 auto; padding:80px 24px;
+  display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;
+}
+.hero__logo{margin-bottom:24px; max-width:380px}
+.hero h1{font-size:clamp(32px,4vw,56px); margin-bottom:20px; text-shadow: 0 2px 10px rgba(0,0,0,0.3);}
+.hero__sub{font-size:18px; color:#E0F2FE; margin-bottom:36px; max-width:520px; text-shadow: 0 1px 4px rgba(0,0,0,0.3);}
+.hero__cta{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:40px}
+.hero__info{
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  padding-top:28px; border-top:1px solid rgba(255,255,255,0.2);
+}
+.hero__info .label{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#90CAF9; margin-bottom:8px; font-weight:700}
+.hero__info .value{font-size:16px; font-weight:500; color:var(--white)}
+.hero__photo{
+  border-radius:24px; overflow:hidden; aspect-ratio:4/3;
+  box-shadow:0 30px 60px rgba(0,0,0,0.4);
+  border: 4px solid rgba(255,255,255,0.2);
+}
+.hero__photo img{width:100%; height:100%; object-fit:cover}
+
+/* Секции */
+.section{padding:80px 0; position:relative}
+.section__inner{max-width:1200px; margin:0 auto; padding:0 24px; position:relative; z-index:2}
+.section-head{margin-bottom:48px; max-width:720px}
+.section-head h2{font-size:clamp(28px,3vw,42px); margin-bottom:12px; text-shadow: 0 2px 8px rgba(0,0,0,0.3);}
+.section-head p{color:#E0F2FE; font-size:17px; text-shadow: 0 1px 4px rgba(0,0,0,0.3);}
+
+/* КАРТОЧКИ (Стекло) */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  color: var(--deep);
+}
+.glass-card h2, .glass-card h3, .glass-card .room-card__title, .glass-card .feature__title, .glass-card .contacts__label {
+  color: var(--deep);
+}
+.glass-card p, .glass-card div { color: #3A536B; }
+
+/* Номера и карусели */
+.rooms{display:grid; grid-template-columns:repeat(3,1fr); gap:28px}
+.room-card{
+  transition:transform .3s, box-shadow .3s;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.room-card:hover{transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.room-card__body{padding:24px; flex:1; display:flex; flex-direction:column; background:transparent;}
+.room-card__desc{margin-bottom:20px; flex:1}
+.room-card__price{font-size:16px; margin-bottom:18px}
+.room-card__price b{font-size:22px; color:var(--water); font-weight:700}
+
+/* КАРУСЕЛЬ */
+.carousel {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #E1EEF5;
+}
+.carousel__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.4s ease-in-out;
+}
+.carousel__img {
+  min-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.carousel__dots {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+.carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow:0 2px 4px rgba(0,0,0,0.2);
+}
+.carousel__dot.active {
+  background: #fff;
+  transform: scale(1.3);
+}
+.carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.9);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--deep);
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s, transform 0.2s;
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.carousel:hover .carousel__btn { opacity: 1; }
+.carousel__btn:hover { background: #fff; transform: translateY(-50%) scale(1.1); }
+.carousel__btn--prev { left: 14px; }
+.carousel__btn--next { right: 14px; }
+
+/* Преимущества */
+.features{display:grid; grid-template-columns:repeat(4,1fr); gap:24px}
+.feature{padding:32px 24px; text-align:center}
+.feature__icon{width:52px; height:52px; margin:0 auto 16px; color:var(--water)}
+.feature__title{font-weight:700; font-size:18px; margin-bottom:8px}
+.feature__text{font-size:15px}
+
+/* === БЛОК ПРАВИЛ (Аккордеон) - СТАЛ КОМПАКТНЕЕ И СИНИМ === */
+.rules-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.rule-item {
+  background: var(--glass);
+  border-radius: 12px; /* Уменьшили скругление */
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.rule-item[open] {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  border-color: var(--water); /* Синий акцент вместо коричневого */
+}
+.rule-summary {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px; /* Уменьшили отступы (было 16px 24px) */
+  cursor: pointer;
+  font-size: 16px; /* Уменьшили шрифт (было 18px) */
+  font-weight: 600;
+  color: var(--deep);
+  list-style: none; 
+  user-select: none;
+}
+.rule-summary::-webkit-details-marker { display: none; }
+.rule-num {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; /* Уменьшили кружок (было 32px) */
+  border-radius: 50%;
+  background: #E2E8F0; /* Светло-серый вместо бежевого */
+  color: var(--deep);
+  font-size: 13px; 
+  font-weight: 700; 
+  margin-right: 12px;
+  transition: all 0.3s ease; flex-shrink: 0;
+}
+.rule-item[open] .rule-num {
+  background: var(--water); /* Синий вместо коричневого */
+  color: #FFF;
+}
+.rule-content {
+  padding: 0 20px 16px 60px; /* Компактнее */
+  color: #3A536B;
+  font-size: 14px; /* Уменьшили шрифт (было 15px) */
+  line-height: 1.6;
+}
+.rule-content ul { padding-left: 18px; margin: 0; }
+.rule-content li { margin-bottom: 6px; }
+.rule-content li:last-child { margin-bottom: 0; }
+.rule-content a { color: var(--water); text-decoration: underline; font-weight: 600; }
+
+/* === БЛОК ДОСТОПРИМЕЧАТЕЛЬНОСТЕЙ === */
+.attractions-list {display: flex; flex-direction: column; gap: 60px;}
+.attraction-row {display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;}
+.attraction-row.reverse { direction: rtl; }
+.attraction-row.reverse > * { direction: ltr; } 
+.attraction-media { border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3); border: 4px solid rgba(255,255,255,0.2); }
+.attraction-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.attraction-media:hover img { transform: scale(1.05); } 
+.attraction-text h3 { font-size: 32px; color: var(--white); margin-bottom: 20px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.attraction-text p { font-size: 16px; margin-bottom: 16px; color: #E0F2FE; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.attraction-text strong { color: #90CAF9; font-weight: 700; }
+
+/* Галерея */
+.gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.gallery img{aspect-ratio:1/1; object-fit:cover; border-radius:16px; transition:transform .3s, box-shadow .3s; box-shadow:0 8px 24px rgba(0,0,0,0.2); border:2px solid rgba(255,255,255,0.3)}
+.gallery img:hover{transform:scale(1.03); box-shadow:0 12px 32px rgba(0,0,0,0.4)}
+
+/* Отзывы */
+.reviews{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+.review{padding:32px; display: flex; flex-direction: column;}
+.review__text{font-size:16px; margin-bottom:16px; font-style:italic; line-height:1.7; flex: 1;}
+.review__author{font-size:15px; font-weight:700; color: var(--deep);}
+.review__city {font-weight: 500; color: #6b7280; font-size: 14px;}
+.review__source {font-size: 13px; color: #1E88E5; margin-top: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
+
+/* Контакты */
+.contacts{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding: 48px;}
+.contacts h2{font-size:clamp(28px,3vw,42px); margin-bottom:24px}
+.contacts__item{display:flex; gap:16px; margin-bottom:20px; align-items:flex-start}
+.contacts__item svg{flex:0 0 auto; margin-top:4px; color:var(--water)}
+.contacts__label{font-weight:700; font-size:16px; margin-bottom:2px}
+.contacts__item div div:last-child { font-size:16px; }
+.map iframe{width:100%; height:400px; border:0; border-radius:20px; box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+
+/* Футер */
+.site-footer{background:rgba(15, 42, 69, 0.9); backdrop-filter:blur(16px); color:#C5D6E3; padding:64px 0 32px; margin-top:40px; border-top: 1px solid rgba(255,255,255,0.1);}
+.site-footer__inner{max-width:1200px; margin:0 auto; padding:0 24px}
+.site-footer__grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:40px}
+.site-footer h4{font-family:'Playfair Display',serif; color:#fff; font-size:22px; margin-bottom:16px}
+.site-footer p { font-size:15px; color:#C5D6E3;}
+.site-footer a:hover{color:var(--water)}
+.site-footer__bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:24px; text-align:center; font-size:14px; color:#8BA3B5}
+
+/* === МОДАЛЬНОЕ ОКНО (БРОНИРОВАНИЕ) === */
+.modal {
+  display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
+  background: rgba(15, 42, 69, 0.8); backdrop-filter: blur(5px);
+  align-items: center; justify-content: center;
+}
+.modal.is-open { display: flex; }
+.modal-content {
+  background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  padding: 32px; border-radius: 24px; border: 1px solid var(--glass-border);
+  max-width: 500px; width: 90%; position: relative; color: var(--deep);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  animation: modalIn 0.3s ease-out;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.close-modal {
+  position: absolute; top: 16px; right: 20px; font-size: 28px; line-height: 1;
+  cursor: pointer; color: var(--deep); transition: color .2s; background: none; border: none;
+}
+.close-modal:hover { color: var(--water); }
+.modal-content h2 { font-size: 28px; margin-bottom: 4px; color: var(--deep); }
+.modal-content .subtitle { color: var(--text-muted); margin-bottom: 20px; font-size: 14px; }
+.booking-form { display: flex; flex-direction: column; gap: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--deep); }
+.form-control {
+  width: 100%; padding: 10px 14px; border-radius: 8px;
+  border: 1px solid #CBD5E1; background: var(--input-bg);
+  font-family: inherit; font-size: 14px; color: var(--deep);
+  transition: border-color .2s, box-shadow .2s;
+}
+textarea.form-control { resize: vertical; min-height: 70px; }
+.form-control:focus { outline: none; border-color: var(--water); box-shadow: 0 0 0 3px rgba(30,136,229,0.15); }
+.form-checkbox { display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; margin-bottom: 4px; }
+.form-checkbox input { margin-top: 3px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--water); }
+.form-checkbox label { font-size: 12px; color: var(--text-muted); line-height: 1.4; cursor: pointer; }
+.form-checkbox a { color: var(--water); text-decoration: underline; font-weight: 600; }
+.btn-submit { padding: 14px; font-size: 15px; margin-top: 4px; }
+
+/* Адаптив */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr; gap:36px; padding:48px 24px}
+  .rooms{grid-template-columns:1fr 1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+  .site-footer__grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .attraction-row { grid-template-columns: 1fr; gap: 24px; direction: ltr; }
+  .attraction-row.reverse { direction: ltr; }
+  .rule-content { padding-left: 20px; }
+}
+@media (max-width:600px){
+  .rooms,.features{grid-template-columns:1fr}
+  .hero__info{grid-template-columns:1fr}
+  .site-header__inner{padding:12px 16px}
+  .header-phone{display:none}
+  .modal-content { padding: 24px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 26 L14 12 L22 22 L28 15 L36 26" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M3 32 Q12 29 20 32 T37 32" fill="none" stroke="#90CAF9" stroke-width="2.5"/>
+      </svg>
+      Байкальская жемчужина
+    </a>
+    <nav class="nav">
+      <a href="#" class="open-booking">Бронирование</a>
+      <a href="#rooms">Номера</a>
+      <a href="#features">Условия</a>
+      <a href="#attractions">Места</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#rules">Правила</a> <!-- Ссылка на блок правил -->
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-phone">8 (3952) 75-93-95</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero__logo">
+      <svg viewBox="0 0 380 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 110 L100 40 L150 90 L200 50 L260 110" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+        <path d="M20 130 Q80 120 140 130 T260 130 T350 130" fill="none" stroke="#90CAF9" stroke-width="3"/>
+        <path d="M20 145 Q80 135 140 145 T260 145 T350 145" fill="none" stroke="#90CAF9" stroke-width="2" opacity=".6"/>
+        <text x="190" y="158" text-anchor="middle" font-family="Playfair Display,serif" font-size="16" fill="#FFFFFF" letter-spacing="4">БАЙКАЛЬСКАЯ ЖЕМЧУЖИНА</text>
+      </svg>
+    </div>
+    <h1>Отдых на Байкале в тишине и комфорте</h1>
+    <p class="hero__sub">Уютный гостевой дом на берегу. Свежий воздух, вид на воду, всё для спокойного отпуска.</p>
+    <div class="hero__cta">
+      <a href="#" class="btn open-booking" style="width:auto">Забронировать</a>
+      <a href="#rooms" class="btn-ghost">Наши номера</a>
+    </div>
+    <div class="hero__info">
+      <div>
+        <div class="label">Заселение</div>
+        <div class="value">Заезд с 14:00<br>Выезд до 12:00</div>
+      </div>
+      <div>
+        <div class="label">Контакты</div>
+        <div class="value">Утулик, ул. Набережная 34/1<br><a href="tel:+73952759395">8 (3952) 75-93-95</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__photo">
+    <img src="https://i.imgur.com/6My2qJf.jpeg" alt="Гостевой дом Байкальская жемчужина">
+  </div>
+</section>
+
+<section class="section" id="rooms">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Наши номера</h2>
+      <p>Уютные апартаменты с видом на Байкал на любом этаже.</p>
+    </div>
+    <div class="rooms">
+      <!-- КАРТОЧКА 1 -->
+      <article class="room-card glass-card">
+        <div class="carousel">
+          <div class="carousel__track">
+            <img src="https://i.imgur.com/Pg1vMNR.jpeg" class="carousel__img" alt="Первый этаж - Фото 1">
+            <img src="https://i.imgur.com/firIi5W.jpeg" class="carousel__img" alt="Первый этаж - Фото 2">
+            <img src="https://i.imgur.com/TbFegAZ.jpeg" class="carousel__img" alt="Первый этаж - Фото 3">
+          </div>
+          <button class="carousel__btn carousel__btn--prev">&#10094;</button>
+          <button class="carousel__btn carousel__btn--next">&#10095;</button>
+          <div class="carousel__dots"></div>
+        </div>
+        <div class="room-card__body">
+          <h3 class="room-card__title">Первый этаж</h3>
+          <p class="room-card__desc">Уютный номер с кухней и всем необходимым для комфортного отдыха.</p>
+          <div class="room-card__price">от <b>4 500 ₽</b> / ночь</div>
+          <a href="#" class="btn open-booking">Забронировать</a>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 2 -->
+      <article class="room-card glass-card">
+        <div class="carousel">
+          <div class="carousel__track">
+            <img src="https://i.imgur.com/wmV2IlV.jpeg" class="carousel__img" alt="Второй этаж - Фото 1">
+            <img src="https://i.imgur.com/iFLFHxI.jpeg" class="carousel__img" alt="Второй этаж - Фото 2">
+            <img src="https://i.imgur.com/TbFegAZ.jpeg" class="carousel__img" alt="Второй этаж - Фото 3">
+          </div>
+          <button class="carousel__btn carousel__btn--prev">&#10094;</button>
+          <button class="carousel__btn carousel__btn--next">&#10095;</button>
+          <div class="carousel__dots"></div>
+        </div>
+        <div class="room-card__body">
+          <h3 class="room-card__title">Второй этаж</h3>
+          <p class="room-card__desc">Просторный номер с панорамным видом. Идеален для пар и семей.</p>
+          <div class="room-card__price">от <b>5 500 ₽</b> / ночь</div>
+          <a href="#" class="btn open-booking">Забронировать</a>
+        </div>
+      </article>
+
+      <!-- КАРТОЧКА 3 -->
+      <article class="room-card glass-card">
+        <div class="carousel">
+          <div class="carousel__track">
+            <img src="https://i.imgur.com/0WYi59x.jpeg" class="carousel__img" alt="Третий этаж - Фото 1">
+            <img src="https://i.imgur.com/HPyrnGf.jpeg" class="carousel__img" alt="Третий этаж - Фото 2">
+            <img src="https://i.imgur.com/TbFegAZ.jpeg" class="carousel__img" alt="Третий этаж - Фото 3">
+          </div>
+          <button class="carousel__btn carousel__btn--prev">&#10094;</button>
+          <button class="carousel__btn carousel__btn--next">&#10095;</button>
+          <div class="carousel__dots"></div>
+        </div>
+        <div class="room-card__body">
+          <h3 class="room-card__title">Третий этаж + Терраса</h3>
+          <p class="room-card__desc">Номер на верхнем этаже с собственной небольшой террасой и видом на Байкал.</p>
+          <div class="room-card__price">от <b>6 500 ₽</b> / ночь</div>
+          <a href="#" class="btn open-booking">Забронировать</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Условия для отдыха</h2>
+      <p>Всё, что нужно для спокойного отпуска на Байкале.</p>
+    </div>
+    <div class="features">
+      <div class="feature glass-card">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/></svg>
+        <div class="feature__title">Wi-Fi</div>
+        <div class="feature__text">Бесплатный интернет во всех номерах.</div>
+      </div>
+      <div class="feature glass-card">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l8-4 8 4v12"/></svg>
+        <div class="feature__title">Терраса</div>
+        <div class="feature__text">Вид на воду и горы прямо с террасы.</div>
+      </div>
+      <div class="feature glass-card">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div class="feature__title">Круглосуточно</div>
+        <div class="feature__text">Заезд и заселение в любое время.</div>
+      </div>
+      <div class="feature glass-card">
+        <svg class="feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        <div class="feature__title">Парковка</div>
+        <div class="feature__text">Бесплатная парковка на территории.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="attractions">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Что посмотреть рядом</h2>
+      <p>Уникальная природа Байкала в нескольких минутах от нашего гостевого дома.</p>
+    </div>
+    
+    <div class="attractions-list">
+      <div class="attraction-row">
+        <div class="attraction-media">
+          <img src="https://www.baikalika.ru/upload/iblock/83a/ueu9i2qz5u9grcaceuar6iibtp9hak6m.jpg" alt="Байкал рядом">
+        </div>
+        <div class="attraction-text">
+          <h3>Байкал рядом</h3>
+          <p><strong>Берег</strong> — в нескольких минутах от посёлка: галечные пляжи, прозрачная вода. Даже летом Байкал холодный, комфортно купаться в прогреваемых бухтах и в устье Утулика.</p>
+          <p><strong>Лёд</strong> — зимой южная котловина покрывается льдом толщиной 1–1,5 м; наледи на притоках Утулика — отдельная достопримечательность.</p>
+          <p><strong>Мыс Шаманский</strong> (Слюдянка, ~30 км) — скалистый мыс, символ начала Байкала.</p>
+          <p><strong>Гранатовый пляж</strong> (Байкальск) — галечный пляж с гранатовым песком.</p>
+        </div>
+      </div>
+
+      <div class="attraction-row reverse">
+        <div class="attraction-media">
+          <img src="https://baikalgo.ru/wp-content/uploads/2024/07/1670425657_priroda-club-p-reka-utulik-krasivo-foto-7.jpg" alt="Река Утулик">
+        </div>
+        <div class="attraction-text">
+          <h3>Река Утулик</h3>
+          <p><strong>Пороги.</strong> Всего около 100 препятствий, 13 из них именные: Рассохинский, Раздельный, Чижик, Трёхкаскадный, Траверс.</p>
+          <p>Отличное место для сплавов и активного отдыха летом.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Галерея</h2>
+      <p>Как у нас выглядит отдых на Байкале.</p>
+    </div>
+    <div class="gallery">
+      <img src="https://i.imgur.com/SsWZpTI.jpeg" alt="">
+      <img src="https://i.imgur.com/FNLa5oe.jpeg" alt="">
+      <img src="https://i.imgur.com/2AZ6JEa.jpeg" alt="">
+      <img src="https://i.imgur.com/7UZNP7A.jpeg" alt="">
+      <img src="https://i.imgur.com/CpjlW6N.jpeg" alt="">
+      <img src="https://i.imgur.com/fuXv8lb.jpeg" alt="">
+      <img src="https://i.imgur.com/ij04hzD.jpeg" alt="">
+      <img src="https://i.imgur.com/AGGCiwc.jpeg" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Отзывы гостей</h2>
+      <p>Что говорят наши гости.</p>
+    </div>
+    <div class="reviews">
+      <div class="review glass-card">
+        <div class="review__text">«Отличное место! Тишина, вид на Байкал, всё чисто и уютно. Обязательно вернёмся.»</div>
+        <div class="review__author">Анна <span class="review__city">(Иркутск)</span></div>
+        <div class="review__source">Отзыв с 2ГИС</div>
+      </div>
+      <div class="review glass-card">
+        <div class="review__text">«Прекрасные апартаменты, всё новое, хозяева отзывчивые. Терраса — отдельный респект.»</div>
+        <div class="review__author">Дмитрий <span class="review__city">(Иркутск)</span></div>
+        <div class="review__source">Отзыв с 2ГИС</div>
+      </div>
+      <div class="review glass-card">
+        <div class="review__text">«Провели неделю — как в сказке. Близко к воде, тихо, комфортно. Рекомендую.»</div>
+        <div class="review__author">Ольга <span class="review__city">(Иркутск)</span></div>
+        <div class="review__source">Отзыв с 2ГИС</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === БЛОК ПРАВИЛ (ПЕРЕНЕСЕН НИЖЕ) === -->
+<section class="section" id="rules">
+  <div class="section__inner">
+    <div class="section-head">
+      <h2>Условия и правила</h2>
+      <p>Всё, что важно знать перед бронированием и заездом.</p>
+    </div>
+    
+    <div class="rules-container">
+      <!-- Пункт 1 -->
+      <details class="rule-item" open>
+        <summary class="rule-summary">
+          <span class="rule-num">1</span> Как забронировать
+        </summary>
+        <div class="rule-content">
+          <p style="margin-bottom: 10px;">Бронирование идёт через форму на сайте, по телефону <a href="tel:+73952759395">+7 (3952) 75-93-95</a> или письмом на <a href="mailto:maks_300685@mail.ru">maks_300685@mail.ru</a>.</p>
+          <p style="margin-bottom: 8px;">Чтобы бронь подтвердилась, нужны три вещи:</p>
+          <ul>
+            <li>даты заезда и выезда;</li>
+            <li>количество гостей;</li>
+            <li>предоплата — реквизиты пришлём в ответ на заявку.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Пункт 2 -->
+      <details class="rule-item">
+        <summary class="rule-summary">
+          <span class="rule-num">2</span> Расчётные часы
+        </summary>
+        <div class="rule-content">
+          <ul>
+            <li>Заезд — с 14:00.</li>
+            <li>Выезд — до 12:00.</li>
+            <li>В будни и в праздники время одно и то же.</li>
+            <li>Ранний заезд и поздний выезд возможны, если номер свободен: скажите об этом при бронировании.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Пункт 3 -->
+      <details class="rule-item">
+        <summary class="rule-summary">
+          <span class="rule-num">3</span> Оплата
+        </summary>
+        <div class="rule-content">
+          <ul>
+            <li>Стоимость проживания — 10 000 ₽ за сутки.</li>
+            <li>Предоплата 100 % вносится в течение 3 часов после подтверждения брони.</li>
+            <li>Способы оплаты: наличные, банковская карта, перевод на расчётный счёт.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Пункт 4 -->
+      <details class="rule-item">
+        <summary class="rule-summary">
+          <span class="rule-num">4</span> Залог
+        </summary>
+        <div class="rule-content">
+          <ul>
+            <li>При заселении берём залог 5 000 ₽ — на случай порчи имущества или дополнительных расходов.</li>
+            <li>Залог возвращаем полностью в течение 24 часов после выезда, если нет нарушений и ущерба.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Пункт 5 -->
+      <details class="rule-item">
+        <summary class="rule-summary">
+          <span class="rule-num">5</span> Отмена и изменение брони
+        </summary>
+        <div class="rule-content">
+          <ul>
+            <li>Бесплатная отмена — не позже чем за 3 календарных дня до заезда.</li>
+            <li>При отмене меньше чем за 3 дня удерживается 35 % от суммы брони.</li>
+            <li>Даты можно перенести, если на новые даты есть свободные номера.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Пункт 6 -->
+      <details class="rule-item">
+        <summary class="rule-summary">
+          <span class="rule-num">6</span> Правила проживания
+        </summary>
+        <div class="rule-content">
+          <ul>
+            <li>Максимальное количество гостей — 4.</li>
+            <li>Не разрешается: курение в помещениях; шумные мероприятия и вечеринки; посторонние лица без согласования с владельцем; размещение с животными.</li>
+            <li>Шуметь на территории можно до 21:00.</li>
+            <li>Гость отвечает за сохранность имущества и возмещает ущерб, если он нанесён.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacts">
+  <div class="section__inner">
+    <div class="contacts glass-card">
+      <div>
+        <h2>Как добраться</h2>
+        <div class="contacts__item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="contacts__label">Адрес</div>
+            <div>Иркутская область, пос. Утулик, ул. Набережная 34/1</div>
+          </div>
+        </div>
+        <div class="contacts__item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <div>
+            <div class="contacts__label">Телефон</div>
+            <div><a href="tel:+73952759395">8 (3952) 75-93-95</a></div>
+          </div>
+        </div>
+        <div class="contacts__item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div>
+            <div class="contacts__label">Заселение</div>
+            <div>Заезд с 14:00, выезд до 12:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=103.9%2C51.5%2C104.5%2C51.8&layer=mapnik" loading="lazy" style="border-radius: 12px; box-shadow: none;"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div>
+        <h4>Байкальская жемчужина</h4>
+        <p>Гостевой дом на берегу Байкала. Уют, тишина и комфорт в любое время года.</p>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <p><a href="#rooms">Номера</a><br><a href="#rules">Правила</a><br><a href="#features">Условия</a><br><a href="#gallery">Галерея</a><br><a href="#contacts">Контакты</a></p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <p><a href="tel:+73952759395">8 (3952) 75-93-95</a><br>Утулик, ул. Набережная 34/1</p>
+      </div>
+    </div>
+    <div class="site-footer__bottom">© 2025 Байкальская жемчужина. Все права защищены.</div>
+  </div>
+</footer>
+
+<!-- === МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ === -->
+<div class="modal" id="booking-modal">
+  <div class="modal-content">
+    <button class="close-modal" id="close-modal">&times;</button>
+    <h2>Подобрать номер</h2>
+    <p class="subtitle">Укажите даты и контакты — мы свяжемся с вами</p>
+    
+    <form class="booking-form" id="booking-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="0fe00982-eba4-40b3-afe3-0d643b909c80">
+      <input type="hidden" name="subject" value="Новая заявка на бронирование — Байкальская жемчужина">
+      <input type="hidden" name="from_name" value="Сайт Байкальская жемчужина">
+      <input type="hidden" name="redirect" value="false">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="checkin">Дата заезда</label>
+          <input type="date" id="checkin" name="zayezd" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="checkout">Дата выезда</label>
+          <input type="date" id="checkout" name="vyezd" class="form-control" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="guests">Количество гостей</label>
+        <select id="guests" name="gosti" class="form-control" required>
+          <option value="1">1 гость</option>
+          <option value="2">2 гостя</option>
+          <option value="3">3 гостя</option>
+          <option value="4">4 гостя</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="imya" class="form-control" placeholder="Иван" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="telefon" class="form-control" placeholder="+7 (999) 000-00-00" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="comment">Комментарий к заявке</label>
+        <textarea id="comment" name="kommentariy" class="form-control" placeholder="Например: ранний заезд или нужна детская кроватка"></textarea>
+      </div>
+
+      <div class="form-checkbox">
+        <input type="checkbox" id="agreement" name="soglasie" required>
+        <label for="agreement">Я согласен на обработку персональных данных и принимаю условия <a href="/privacy-policy" target="_blank">политики конфиденциальности</a>.</label>
+      </div>
+
+      <button type="submit" class="btn btn-submit">Узнать наличие</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Минимальная дата заезда — сегодня
+const today = new Date().toISOString().split('T')[0];
+const checkinInput = document.getElementById('checkin');
+const checkoutInput = document.getElementById('checkout');
+
+if (checkinInput && checkoutInput) {
+  checkinInput.min = today;
+  checkoutInput.min = today;
+
+  checkinInput.addEventListener('change', function () {
+    checkoutInput.min = this.value;
+  });
+}
+
+// Логика карусели
+document.querySelectorAll('.carousel').forEach(carousel => {
+  const track = carousel.querySelector('.carousel__track');
+  const slides = carousel.querySelectorAll('.carousel__img');
+  const dotsContainer = carousel.querySelector('.carousel__dots');
+  const prevBtn = carousel.querySelector('.carousel__btn--prev');
+  const nextBtn = carousel.querySelector('.carousel__btn--next');
+  let currentIndex = 0;
+
+  if (slides.length <= 1) {
+    prevBtn.style.display = 'none';
+    nextBtn.style.display = 'none';
+  }
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.classList.add('carousel__dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  const dots = carousel.querySelectorAll('.carousel__dot');
+
+  function updateDots() {
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
+
+  function goToSlide(index) {
+    currentIndex = index;
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    updateDots();
+  }
+
+  prevBtn.addEventListener('click', () => goToSlide((currentIndex - 1 + slides.length) % slides.length));
+  nextBtn.addEventListener('click', () => goToSlide((currentIndex + 1) % slides.length));
+});
+
+// Логика модального окна
+const modal = document.getElementById('booking-modal');
+const closeBtn = document.getElementById('close-modal');
+const openBtns = document.querySelectorAll('.open-booking');
+const bookingForm = document.getElementById('booking-form');
+
+openBtns.forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    modal.classList.add('is-open');
+  });
+});
+
+closeBtn.addEventListener('click', () => {
+  modal.classList.remove('is-open');
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) modal.classList.remove('is-open');
+});
+
+// === ОТПРАВКА ФОРМЫ ===
+bookingForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const checkin  = checkinInput.value;
+  const checkout = checkoutInput.value;
+  if (checkout && checkin && checkout <= checkin) {
+    alert('Дата выезда должна быть позже даты заезда.');
+    return;
+  }
+
+  const btn = bookingForm.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Отправляем…';
+
+  try {
+    const formData = new FormData(bookingForm);
+    const response = await fetch(bookingForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      bookingForm.innerHTML = `
+        <div style="text-align:center;padding:24px 0;color:var(--deep);">
+          <div style="font-size:48px;margin-bottom:12px;">✅</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:12px;color:var(--deep);">
+            Заявка отправлена!
+          </h3>
+          <p style="font-size:15px;line-height:1.6;color:#3A536B;">
+            Спасибо! Мы свяжемся с вами в ближайшее время, чтобы подтвердить бронирование.
+          </p>
+          <p style="font-size:14px;margin-top:16px;color:var(--text-muted);">
+            Срочно? Звоните:
+            <a href="tel:+73952759395" style="color:var(--water);font-weight:700;">8 (3952) 75-93-95</a>
+          </p>
+        </div>`;
+    } else {
+      throw new Error(result.message || 'Server error');
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Не удалось отправить заявку. Пожалуйста, позвоните нам: 8 (3952) 75-93-95');
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+});
+</script>
+
+</body>
+</html>
